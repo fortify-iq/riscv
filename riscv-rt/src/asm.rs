@@ -63,22 +63,8 @@ _start:",
 _abs_start:
     .option norelax
     .cfi_startproc
-    .cfi_undefined ra",
-    // Disable interrupts
-    #[cfg(all(feature = "s-mode", not(feature = "no-xie-xip")))]
-    "csrw sie, 0
-    csrw sip, 0",
-    #[cfg(all(not(feature = "s-mode"), not(feature = "no-xie-xip")))]
-    "csrw mie, 0
-    csrw mip, 0",
-    #[cfg(not(feature = "s-mode"))]
-    "csrr a0, mhartid", // Make sure that the hart ID is in a0 in M-mode
-    // Set pre-init trap vector
-    "la t0, _pre_init_trap",
-    #[cfg(feature = "s-mode")]
-    "csrw stvec, t0",
-    #[cfg(not(feature = "s-mode"))]
-    "csrw mtvec, t0",
+    .cfi_undefined ra
+    li a0, 0",
     // If multi-hart, assert that hart ID is valid
     #[cfg(not(feature = "single-hart"))]
     "lui t0, %hi(_max_hart_id)
